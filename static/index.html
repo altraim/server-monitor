@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0b0d">
+  <title>server / monitor</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="top">
+      <span class="prompt">server monitor</span>
+      <span class="state" id="state">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <span id="state-text">connected</span>
+      </span>
+    </header>
+
+    <section class="rows" aria-label="Нагрузка сервера">
+      <div class="row" data-metric="cpu">
+        <span class="label">cpu load</span>
+        <span class="bar"><span class="fill" id="fill-cpu"></span></span>
+        <span class="value" id="val-cpu">--</span>
+      </div>
+
+      <div class="row" data-metric="ram">
+        <span class="label">memory</span>
+        <span class="bar"><span class="fill" id="fill-ram"></span></span>
+        <span class="value" id="val-ram">--</span>
+      </div>
+
+      <div class="row" data-metric="storage">
+        <span class="label">storage</span>
+        <span class="bar"><span class="fill" id="fill-storage"></span></span>
+        <span class="value" id="val-storage">--</span>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      <span id="host">--</span>
+      <span id="stamp">--:--:--</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
